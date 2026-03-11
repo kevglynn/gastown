@@ -1,0 +1,34 @@
+---
+description: Standards for creating beads (bd issues) — every bead must be self-contained with enough context for any developer to pick it up cold.
+alwaysApply: true
+---
+
+# Bead Quality Standards
+
+Every bead created with `bd create` must include a **detailed description** (`--description` or `-d` flag). The description should be self-contained — a developer seeing this bead for the first time, without access to the scratchpad or chat history, should have everything they need to understand and complete the work.
+
+## Required in every bead description
+
+- **What** the problem or feature is (not just the title restated)
+- **Where** in the codebase it applies (files, modules, or components)
+- **How** to approach the implementation (concrete steps, not vague direction)
+- **Why** it matters (context on the motivation or user impact)
+
+## Example
+
+```bash
+# BAD — title restated, no context
+bd create "Fix formatTimeAgo" -t bug -p 2
+
+# GOOD — self-contained, actionable
+bd create "Improve formatTimeAgo to show weeks and months" \
+  --description="core/utils.ts formatTimeAgo() stops at 'Xd ago' for anything older than 1 day. A 30-day-old closed issue shows '30d ago' instead of '1mo ago'. Add weeks (2w-4w) and months (1mo-11mo) granularity. Anything over 11 months shows '1y ago'. Simple utility improvement, ~10 lines." \
+  -t bug -p 2
+```
+
+## When closing beads
+
+Always include a `--reason` with `bd close` that references what was done:
+- Commit hash or branch name
+- PR or issue URL if applicable
+- Brief summary of the outcome
