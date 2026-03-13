@@ -1,0 +1,8 @@
+{
+  "setup-worktree": [
+    "command -v bd >/dev/null && [ ! -d .beads ] && bd init || true",
+    "go mod download",
+    "go generate ./...",
+    "cd npm-package && npm install"
+  ]
+}
